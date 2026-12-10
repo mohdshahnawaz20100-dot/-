@@ -1391,6 +1391,8 @@ async def start_ub(uid, ss):
         log.info(f"✅ Userbot started: {uid}")
         user_bots[uid] = ub
         reg_commands(ub, int(uid))
+                from jarvis_giveaway import register_jarvis_giveaway
+        register_jarvis_giveaway(ub, OWNER_ID, int(uid))
         # Enable cross-chat JARVIS auto-reply only on the owner's personal session.
         if int(uid) == OWNER_ID:
             from bot3 import register_jarvis
