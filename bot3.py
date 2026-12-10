@@ -1496,8 +1496,8 @@ def register_jarvis(client, owner_id, auto_reply=False):
         communicate = edge_tts.Communicate(text[:2500], voice_name, rate="+0%", pitch="+0Hz")
         await communicate.save(str(output_path))
 
-        @client.on(events.NewMessage(outgoing=True, pattern=r"(?is)^/Shahnawaz(?:@\w+)?(?:\s+(.+))?$"))
-    @client.on(events.NewMessage(incoming=True, pattern=r"(?is)^/Shahnawaz(?:@\w+)?(?:\s+(.+))?$"))
+    @client.on(events.NewMessage(outgoing=True, pattern=r"(?is)^/Shahnawaz(?:@\w+)?(?:\s+(.+))?$"))
+        @client.on(events.NewMessage(incoming=True, pattern=r"(?is)^/Shahnawaz(?:@\w+)?(?:\s+(.+))?$"))
     async def shahnawaz_voice_command(event):
         raw = (event.pattern_match.group(1) or "").strip()
         ask_jarvis = raw.lower() == "ask"
