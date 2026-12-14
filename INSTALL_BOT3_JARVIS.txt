@@ -1,0 +1,67 @@
+SHAHNAWAZ JARVIS - fresh bot3.py
+
+INSTALL
+1. Download bot3.py from this package.
+2. In your GitHub project, replace the old bot3.py with this new bot3.py.
+3. Keep bot.py unchanged. It already imports:
+      from bot3 import register_jarvis
+   and registers Jarvis on the bot client and owner's personal session.
+4. Keep your existing other project modules. Do not delete bot_ai.py, bot4.py,
+   bot_genius.py, bot_islamic.py, jarvis_giveaway.py, or other files imported by bot.py.
+5. Ensure Render environment has GROQ_API_KEY, API_ID, API_HASH, BOT_TOKEN,
+   OWNER_ID. JARVIS_DATA_DIR or DATA_DIR should point to persistent storage if
+   you want SQLite memory/tasks to survive restarts.
+6. Ensure requirements include telethon and aiohttp. For PDF/DOCX support,
+   install pypdf and python-docx respectively.
+7. Deploy and inspect Render logs. Python compilation passed; live Telegram,
+   Groq API, and Render behavior have not been tested from this environment.
+
+FIRST RUN / GROUP
+- In the target group, from the owner's personal account send:
+    Jarvis bot mode
+    Jarvis yahan baat karo
+- Add the Telegram bot to the group and allow it to send messages.
+- In BotFather use /setprivacy -> select the bot -> Disable, so it can read
+  ordinary group messages. Do not grant admin permissions unless needed.
+- Members should start messages with "Jarvis". The bot replies to mentions
+  only after the owner activates that chat.
+- If you intentionally want personal-account replies, send "Jarvis user mode".
+
+COMMANDS
+.jarvis <question>
+.jarvisfiles <instruction>   (reply to a supported document)
+.jarvisvoice                 (reply to a voice note/audio)
+.jarvisquiz <topic>
+.jarvisquiz 20 <topic>       (interactive English MCQ quiz, up to 20)
+.jarvisresearch <topic>
+.jarmemory show | .jarmemory clear
+.jarvissettings
+.jarvissettings language hinglish|auto|english
+.jarvisstatus
+.jarvishelp
+.jarvispanel
+.jarvisgroup allow|remove|list (run allow/remove inside that group)
+.jarvisTasks
+.jarcancel <TASK_ID>
+.jarvishome status
+.jarvishome turn_on <entity_id>  (requires Home Assistant URL/token; confirmation)
+.jarvishome turn_off <entity_id> (requires Home Assistant URL/token; confirmation)
+
+NATURAL SCHEDULING
+- Example: Jarvis @username ko 7:11:00 PM pe hi bro how are u msg karna
+- Relative example: Jarvis @username ko 2 min 30 sec baad Hello msg karna
+- Reply to a person's message and use: Jarvis is bande ko 7:11:00 PM pe Hello msg karna
+- Every scheduled message requires button confirmation.
+- Group delivery requires .jarvisgroup allow in that group.
+
+IMPORTANT LIMITATIONS
+- This is a Telegram-based digital assistant add-on, not a literal Iron Man suit.
+- Smart-home controls are optional and require a separately configured Home Assistant.
+- Web research depends on the external search page being reachable.
+- Voice transcription requires Groq STT access. File reading supports text-based
+  PDFs, TXT/MD/code and DOCX when their dependencies are installed. Scanned PDFs
+  need OCR, which is not included.
+- Quiz generation uses Groq; source-file quizzes work only when text can be extracted.
+- The bot must be able to see group messages. Privacy mode, group permissions,
+  missing dependencies, invalid API keys, rate limits, or unavailable Groq models
+  can prevent features from working.
