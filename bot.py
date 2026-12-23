@@ -426,6 +426,9 @@ from bot_ai import register_ai_commands
 register_ai_commands(bot, OWNER_ID)
 from bot4 import register_bot4
 register_bot4(bot, OWNER_ID)
+# SHAHNAWAZ ADVANCE MODULE
+from advance import register_advance
+register_advance(bot, OWNER_ID, mode="bot")
 from bot_genius import register_genius
 register_genius(bot, OWNER_ID)
 from bot_islamic import register_islamic
@@ -1400,6 +1403,7 @@ async def start_ub(uid, ss):
         try:
             from jarvis_giveaway import register_jarvis_giveaway
             register_jarvis_giveaway(ub, OWNER_ID, int(uid))
+            register_advance(ub, OWNER_ID, mode="userbot")
         except ModuleNotFoundError as giveaway_error:
             if giveaway_error.name != "jarvis_giveaway":
                 raise
